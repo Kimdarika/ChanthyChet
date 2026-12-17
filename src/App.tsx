@@ -66,7 +66,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-page-bg dark:bg-[#0B1324] text-body-text dark:text-[#CBD5E1] transition-colors duration-state-change">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-[#0B1324] text-body-text dark:text-[#CBD5E1] transition-colors duration-state-change">
       <Header
         activeSection={activeSection}
         theme={theme}

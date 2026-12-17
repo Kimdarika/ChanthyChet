@@ -63,7 +63,7 @@ export function Header({ activeSection, theme, onToggleTheme }: HeaderProps) {
               theme === 'dark' ? 'Switch to light mode' : 'Switch to dark blue mode'
             }
             title={theme === 'dark' ? 'Light mode' : 'Dark blue mode'}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-3 rounded bg-page-bg dark:bg-[#152444] text-heading dark:text-[#F8FAFC] border border-border-subtle dark:border-[#243B6B] font-label text-label-md whitespace-nowrap shrink-0 hover:bg-pale-blue dark:hover:bg-[#1B315E] hover:border-light-primary dark:hover:border-[#60A5FA] hover:text-light-primary dark:hover:text-[#93C5FD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0F1B33] transition-colors duration-state-change"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 rounded-[16px] bg-page-bg dark:bg-[#152444] text-heading dark:text-[#F8FAFC] border border-border-subtle dark:border-[#243B6B] font-label text-label-md whitespace-nowrap shrink-0 hover:bg-pale-blue dark:hover:bg-[#1B315E] hover:border-light-primary dark:hover:border-[#60A5FA] hover:text-light-primary dark:hover:text-[#93C5FD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0F1B33] transition-colors duration-state-change"
           >
             {theme === 'dark' ? (
               <>
@@ -80,9 +80,10 @@ export function Header({ activeSection, theme, onToggleTheme }: HeaderProps) {
 
           <a
             href={CV_URL}
+            download="Chanthy_Chet_CV.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded bg-light-primary dark:bg-[#3B82F6] text-light-on-primary font-label text-label-lg whitespace-nowrap shrink-0 hover:bg-light-primary-hover dark:hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0F1B33] transition-colors duration-state-change"
+            className="hidden sm:inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[16px] bg-light-primary dark:bg-[#3B82F6] text-light-on-primary font-label text-label-lg whitespace-nowrap shrink-0 hover:bg-light-primary-hover dark:hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0F1B33] transition-colors duration-state-change"
           >
             <Download className="w-5 h-5" aria-hidden="true" />
             <span>Download CV</span>
@@ -139,7 +140,7 @@ export function Header({ activeSection, theme, onToggleTheme }: HeaderProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded bg-light-primary dark:bg-[#3B82F6] text-light-on-primary font-label text-label-lg hover:bg-light-primary-hover dark:hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-[#60A5FA] transition-colors duration-state-change"
+                className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[16px] bg-light-primary dark:bg-[#3B82F6] text-light-on-primary font-label text-label-lg hover:bg-light-primary-hover dark:hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-[#60A5FA] transition-colors duration-state-change"
               >
                 <Download className="w-5 h-5" aria-hidden="true" />
                 <span>Download CV</span>

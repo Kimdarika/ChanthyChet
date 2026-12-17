@@ -161,7 +161,7 @@ export function ToolsMarquee() {
   return (
     <section
       aria-label="Tools and frontend technologies"
-      className="bg-page-bg dark:bg-[#0B1324] py-6 transition-colors duration-state-change"
+      className="bg-white dark:bg-[#0B1324] py-6 transition-colors duration-state-change"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8">
         <div className="tools-marquee-viewport overflow-hidden py-2">

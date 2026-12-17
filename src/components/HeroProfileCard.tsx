@@ -94,17 +94,17 @@ export function HeroProfileCard() {
     >
       <div
         ref={cardRef}
-        className="portrait-3d-card relative rounded-xl p-3 sm:p-4 border border-white/25 bg-[#0C162E]/75 shadow-[0_24px_60px_rgba(3,7,18,0.65)]"
+        className="portrait-3d-card relative rounded-xl p-3 sm:p-4 border border-border-subtle dark:border-white/25 bg-white dark:bg-[#0D1A38] shadow-[0_20px_50px_rgba(16,24,40,0.12)] dark:shadow-[0_24px_60px_rgba(3,7,18,0.65)] transition-colors duration-state-change"
       >
         <div
           aria-hidden="true"
-          className="portrait-3d-back absolute -inset-2 rounded-2xl bg-gradient-to-tr from-[#2563EB]/40 via-[#60A5FA]/20 to-[#8B5CF6]/40 blur-xl pointer-events-none"
+          className="portrait-3d-back absolute -inset-2 rounded-2xl bg-gradient-to-tr from-[#2454D6]/18 via-[#60A5FA]/15 to-[#8B5CF6]/15 dark:from-[#2563EB]/45 dark:via-[#60A5FA]/25 dark:to-[#8B5CF6]/40 blur-xl pointer-events-none"
         />
         <div
           aria-hidden="true"
-          className="portrait-3d-ring absolute -inset-6 rounded-full border border-[#60A5FA]/30 pointer-events-none"
+          className="portrait-3d-ring absolute -inset-6 rounded-full border border-[#2454D6]/25 dark:border-[#60A5FA]/35 pointer-events-none"
         />
-        <div className="portrait-3d-photo relative rounded-lg overflow-hidden bg-white border border-white/40 shadow-[0_18px_40px_rgba(4,9,24,0.45)]">
+        <div className="portrait-3d-photo relative rounded-lg overflow-hidden bg-white border border-slate-200/80 dark:border-white/40 shadow-[0_12px_32px_rgba(16,24,40,0.08)] dark:shadow-[0_18px_40px_rgba(4,9,24,0.45)]">
           <ResilientImage
             src={HERO_PORTRAIT.src}
             alt={HERO_PORTRAIT.alt}
