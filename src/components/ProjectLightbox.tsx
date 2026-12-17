@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, ExternalLink, X } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolioData';
+import { QaSheetPreview } from './QaSheetPreview';
 import { ResilientImage } from './ResilientImage';
 
 interface ProjectLightboxProps {
@@ -53,7 +54,7 @@ export function ProjectLightbox({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [project, canNavigate, currentIndex, projectsWithImages, onSelectProject, onClose]);
 
-  if (!project || !project.image) return null;
+  if (!project || (!project.image && !project.sheetAssetUrl)) return null;
 
   return (
     <div
@@ -86,7 +87,7 @@ export function ProjectLightbox({
                 <button
                   type="button"
                   onClick={handlePrev}
-                  aria-label="Previous project screenshot"
+                  aria-label="Previous project preview"
                   className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-page-bg dark:bg-[#152444] text-heading dark:text-[#F8FAFC] border border-border-subtle dark:border-[#243B6B] hover:bg-pale-blue dark:hover:bg-[#1B315E] hover:text-light-primary dark:hover:text-[#93C5FD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-[#60A5FA] transition-colors duration-state-change"
                 >
                   <ChevronLeft className="w-4 h-4" aria-hidden="true" />
@@ -98,7 +99,7 @@ export function ProjectLightbox({
                 <button
                   type="button"
                   onClick={handleNext}
-                  aria-label="Next project screenshot"
+                  aria-label="Next project preview"
                   className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-page-bg dark:bg-[#152444] text-heading dark:text-[#F8FAFC] border border-border-subtle dark:border-[#243B6B] hover:bg-pale-blue dark:hover:bg-[#1B315E] hover:text-light-primary dark:hover:text-[#93C5FD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-[#60A5FA] transition-colors duration-state-change"
                 >
                   <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -119,13 +120,17 @@ export function ProjectLightbox({
 
         <div className="bg-page-bg dark:bg-[#0B1324] p-4 sm:p-6">
           <div className="rounded-lg overflow-hidden border border-border-subtle dark:border-[#243B6B] bg-light-surface dark:bg-[#0F1B33]">
-            <ResilientImage
-              src={project.image.src}
-              alt={project.image.alt}
-              fallbackTitle={project.title}
-              aspectClassName="aspect-video"
-              className="w-full aspect-video object-cover block"
-            />
+            {project.image ? (
+              <ResilientImage
+                src={project.image.src}
+                alt={project.image.alt}
+                fallbackTitle={project.title}
+                aspectClassName="aspect-video"
+                className="w-full aspect-video object-cover block"
+              />
+            ) : project.sheetAssetUrl ? (
+              <QaSheetPreview assetUrl={project.sheetAssetUrl} />
+            ) : null}
           </div>
         </div>
 
@@ -134,9 +139,20 @@ export function ProjectLightbox({
             {project.description}
           </p>
 
-          {project.links && project.links.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              {project.links.map((link) => (
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {project.sheetAssetUrl && (
+              <a
+                href={project.sheetAssetUrl}
+                download="QA_Testing_Verification_Sheet.csv"
+                className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg bg-light-primary dark:bg-[#3B82F6] text-light-on-primary font-label text-label-md whitespace-nowrap shrink-0 hover:bg-light-primary-hover dark:hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-[#60A5FA] transition-colors duration-state-change"
+              >
+                <Download className="w-4 h-4" aria-hidden="true" />
+                <span>Download CSV</span>
+              </a>
+            )}
+
+            {project.links &&
+              project.links.map((link) => (
                 <a
                   key={link.url}
                   href={link.url}
@@ -148,8 +164,7 @@ export function ProjectLightbox({
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
                 </a>
               ))}
-            </div>
-          )}
+          </div>
         </div>
       </div>
     </div>

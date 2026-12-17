@@ -16,6 +16,7 @@ import {
   type ProjectItem,
 } from '../data/portfolioData';
 import { ProjectLightbox } from './ProjectLightbox';
+import { QaSheetPreview } from './QaSheetPreview';
 import { ResilientImage } from './ResilientImage';
 
 type ProjectFilterId = 'all' | 'fullstack' | 'qa' | 'frontend';
@@ -72,7 +73,9 @@ const ALL_PROJECTS: ProjectItem[] = [
   ...COMPACT_PROJECTS,
 ];
 
-const PROJECTS_WITH_IMAGES = ALL_PROJECTS.filter((p) => Boolean(p.image));
+const PROJECTS_WITH_IMAGES = ALL_PROJECTS.filter((p) =>
+  Boolean(p.image || p.sheetAssetUrl)
+);
 
 function ProjectMetaRow({
   index,
@@ -253,7 +256,7 @@ export function ProjectsSection() {
             const meta = PROJECT_META[project.id];
             const isPrimary = project.id === FEATURED_PROJECT.id;
 
-            if (project.image) {
+            if (project.image || project.sheetAssetUrl) {
               return (
                 <article
                   key={project.id}
@@ -266,16 +269,22 @@ export function ProjectsSection() {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    aria-label={`Inspect ${project.title} screenshot`}
+                    aria-label={`Inspect ${project.title} preview`}
                     className="relative lg:col-span-6 rounded-lg overflow-hidden border border-border-subtle dark:border-[#243B6B] bg-light-surface dark:bg-[#0F1B33] text-left group/media focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#152444]"
                   >
-                    <ResilientImage
-                      src={project.image.src}
-                      alt={project.image.alt}
-                      fallbackTitle={project.title}
-                      aspectClassName="aspect-video lg:h-full"
-                      className="w-full h-full aspect-video object-cover block transition-transform duration-500 ease-card-hover group-hover/media:scale-[1.03]"
-                    />
+                    {project.image ? (
+                      <ResilientImage
+                        src={project.image.src}
+                        alt={project.image.alt}
+                        fallbackTitle={project.title}
+                        aspectClassName="aspect-video lg:h-full"
+                        className="w-full h-full aspect-video object-cover block transition-transform duration-500 ease-card-hover group-hover/media:scale-[1.03]"
+                      />
+                    ) : project.sheetAssetUrl ? (
+                      <div className="w-full h-full transition-transform duration-500 ease-card-hover group-hover/media:scale-[1.02]">
+                        <QaSheetPreview assetUrl={project.sheetAssetUrl} compact />
+                      </div>
+                    ) : null}
                     <span className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/65 via-black/20 to-transparent opacity-0 group-hover/media:opacity-100 group-focus-visible/media:opacity-100 transition-opacity duration-200 flex items-end justify-end p-4">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/95 dark:bg-[#0F1B33]/95 text-heading dark:text-white font-label text-label-sm shadow-sm">
                         <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />

@@ -1,0 +1,30 @@
+,,,,,,,,,,,,,,,,,
+,OVERALL SYSTEM COMPLETION,,,TOTAL BRANCHES TRACKED,,,,MODULES IN PROGRESS,,,NEXT STEPS READINESS,,,,,,
+,94.7%,,,9,,,,7,,,40.0%,,,No,Projects,Plan,Noted
+,,,,,,,,,,,,,,1,B.I.K.S,Upgrade Done,Traning Done
+,,,,,,,,,,,,,,2,OIS,Upgrade Done,Traning Done
+,,,,,,,,,,,,,,3,PIS,Upgrade Done,Not Yet Traning
+,School Branch,Tab,Modules Done,Module Progress,Milestone Progress,Rollout Status,,Module Name,ម៉ូឌុល (Khmer),Core %,OIS %,Cross-School Avg,Bottleneck / Status,4,Skyline,Upgrade Done,Not Yet Traning
+,B.I.K.S (Core),B.I.K.S,7 / 14,93.6%,40%,In Progress,,Dashboard,ផ្ទាំងគ្រប់គ្រង,100.0%,100.0%,100.0%,Ready,5,BSIS,Upgrade Done,Not Yet Traning
+,OIS,OIS,12 / 14,97.1%,40%,Near Go-Live,,Student Information,ព័ត៌មានសិស្ស,100.0%,100.0%,97.2%,Pending Review,6,AIIS,Upgrade Done,Traning Done
+,PIS,PIS,7 / 14,93.6%,40%,In Progress,,Payment Process,ដំណើរការបង់ប្រាក់,90.0%,100.0%,93.3%,Unpaid tracking check,7,WLS,Upgrade Done,Traning Done
+,Skyline,Skyline,7 / 14,93.6%,40%,In Progress,,Accounting TS,គណនេយ្យ,90.0%,100.0%,92.2%,Reverse check pending,8,MS,Upgrade Done,Traning Done
+,BSIS,BSIS,7 / 14,93.6%,40%,In Progress,,Examinations,ការប្រឡង,70.0%,70.0%,76.7%,Major Bottleneck (70%),9,Agape,Upgrade Done,Not Yet Traning
+,AIIS,AIIS,7 / 14,93.6%,40%,In Progress,,Academics,ការសិក្សា,90.0%,100.0%,93.3%,Transfer verification,10,WEN SAN,Still Upgrade,Not Yet Traning
+,WLS,WLS,13 / 14,98.6%,40%,Near Go-Live,,Attendance,វត្តមាន,100.0%,100.0%,100.0%,Ready,11,VIS,Not Yet Upgrade,Not Yet Traning
+,MS,MS,10 / 14,94.6%,40%,In Progress,,Transport,ការដឹកជញ្ជូន,100.0%,100.0%,100.0%,Ready,12,Sakura,Upgrade Done,Not Yet Traning
+,Agape,Agape,8 / 14,94.3%,40%,In Progress,,Inventory,សារពើភណ្ឌ,90.0%,100.0%,93.3%,Stock check pending,13,MIS,Not Yet Upgrade,Not Yet Traning
+,AVERAGE / SUMMARY,9 Schools,8.7 / 14,94.7%,40%,In Progress,,Certificate,វិញ្ញាបនបត្រ,90.0%,100.0%,93.3%,Text overlapping bug,14,BLS,Not Yet Upgrade,Not Yet Traning
+,,,,,,,,Report,របាយការណ៍,100.0%,100.0%,97.8%,Pending Review,15,CIAC,Not Yet Upgrade,Not Yet Traning
+,,,,,,,,Branch,សាខា,100.0%,100.0%,100.0%,Ready,16,KIPINA,Upgrade Done,Not Yet Traning
+,,,,,,,,Users,អ្នកប្រើប្រាស់,90.0%,90.0%,92.2%,Permission order,,,,
+,,,,,,,,Settings,ការកំណត់,100.0%,100.0%,96.7%,Pending Review,,,,
+,,,,,,,,SYSTEM AVERAGE,14 Modules,93.6%,97.1%,94.7%,4 / 14 Ready,,,,
+,,,,,,,,,,,,,,,,,
+,PIC (Team Member),Total Modules Assigned,Completed Modules,In Progress Modules,Avg Module Completion,Status / Workload,,#,Rollout Milestone / Next Step,ការងារ (Khmer),Status,Schools Completed,Readiness %,,,,
+,Pheaktra,6,5,1,98.3%,Active (1 Pending),,1,Complete remaining system modules,បញ្ចប់ម៉ូឌុលដែលនៅសល់ (កំពុងធ្វើ ឬមិនទាន់ចាប់ផ្តើម),កំពុងធ្វើ,0 / 9,0.0%,,,,
+,Kimhuy,5,1,4,92.0%,Active (4 Pending),,2,"User acceptance testing (Admin, Finance, Teachers)",ធ្វើតេស្តទទួលយកជាមួយបុគ្គលិកសាលា (រដ្ឋបាល ហិរញ្ញវត្ថុ គ្រូ),Yes,9 / 9,100.0%,,,,
+,King,2,0,2,80.0%,Active (2 Bottlenecks),,3,Import existing student & tuition data,នាំចូលទិន្នន័យសិស្ស និងតម្លៃសិក្សាដែលមានស្រាប់,Yes,9 / 9,100.0%,,,,
+,Thavry,1,1,0,100.0%,All Done,,4,Staff operational pre-deployment training,បណ្តុះបណ្តាលបុគ្គលិកមុនដាក់ឱ្យប្រើប្រាស់,No,0 / 9,0.0%,,,,
+,TOTAL / TEAM AVG,14,7,7,92.6%,7 Pending Modules,,5,Executive approval: Launch dates & branch order,នាយកប្រតិបត្តិសម្រេច៖ អនុម័តកាលបរិច្ឆេទដាក់ឱ្យប្រើ និងលំដាប់តាមសាខា,No,0 / 9,0.0%,,,,
+,,,,,,,,SUMMARY,Total Milestone Readiness,វឌ្ឍនភាពជំហានបន្ទាប់សរុប,2 Completed,18 / 45 Total,40.0%,,,,

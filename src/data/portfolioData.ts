@@ -42,6 +42,7 @@ export interface ProjectItem {
     src: string;
     alt: string;
   };
+  sheetAssetUrl?: string;
   links?: ProjectLink[];
 }
 
@@ -122,8 +123,8 @@ export const FEATURED_PROJECT: ProjectItem = {
   tags: ['React', 'Laravel 10', 'MySQL', 'Redis'],
   tagStyle: 'neutral',
   image: {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrBNFh8opqqjkTNzPK_awMDYDz25FqEtuMI8g5fUfTYj9RwdUoQ2zvywz4_pX9pA1_xO2gPNolGcTJdq5_3QKO3pKEZUdcemt0xcCGBMrf60NWknfWQMNI6gbG_oATHOANErXlPzQWGe7LrBND3NTln6TMuXBvw1LdxcUk0zPlMmyGs3Mfvqm35CpgSL08YS5T5R-ioJO_CudEAFnc6yazAEFePYz6Oc3qnFtElNQjSlrzBJctGOC1O8faIGIsjf',
-    alt: 'Prey Lang Coffee POS web application interface showing drink menu grid and order cart',
+    src: '/assets/aistudio/image_04a01acc.png',
+    alt: 'Prey Lang Coffee POS admin dashboard showing daily revenue, order counts, revenue trend chart, and category breakdown',
   },
   links: [
     {
@@ -143,8 +144,8 @@ export const SECONDARY_PROJECTS: ProjectItem[] = [
     tags: ['Vue 3', 'Laravel 12', 'MySQL', 'Git', 'Postman'],
     tagStyle: 'neutral',
     image: {
-      src: 'https://lh3.googleusercontent.com/aida/ALJJyrBQfuhdyT4b5Q53t3xRIZeyj2_AH8TUkinMXCHhT9L2ACcRE_Geu3hWHfAXAoTIE-f0zIyILy7-u2wbGNx54gTfwaF8U8Ezs6jIweAxnB_ZC_XGFkUDfiPxK1DMPFaQZfBs0UKPMjnWGRhEI1L89QvVyBfZxX0KbPxKxxl109Tzj0KrltyDa--UDU9mXIr8e-aMRVcZCXxDBFuZ0WCLvCJmohS1-Yc8G1HHQ7NxM3xpo8_JfOTi-ys',
-      alt: 'Student Leave Management System dashboard showing leave requests and approval statuses',
+      src: '/assets/aistudio/image_72185999.png',
+      alt: 'Student Leave Management System (SLMS) portal sign-in page for Passerelles Numériques Cambodia',
     },
     links: [
       {
@@ -171,10 +172,7 @@ export const SECONDARY_PROJECTS: ProjectItem[] = [
       'Bug Reporting',
     ],
     tagStyle: 'pale-blue',
-    image: {
-      src: 'https://lh3.googleusercontent.com/aida/ALJJyrCO1yotke03eLiIGYLipuVEaqsRfRL3kGVZStcoNfE6yXXBCbsjC1zeIQHXW-mDoGnnB8Qp57M1IGW9dO9CZZ5BEpqXGVTxX5sYkoFvkZJkhtzR8EfFNTMhMmXww6-njfTR5xJUWJu8rXowqn184ffLtIBS1xX_kTOOvyOU-7AgGvVrsmAYeU1Ui8HfrAdtO1JezcKfzo44rItzGewgH83g0Eo3SZ0TDyPI51r847vkn7awa-NHjPMOpG2RbQ',
-      alt: 'QA test case and bug report documentation sheet showing workflow validation results',
-    },
+    sheetAssetUrl: '/assets/aistudio/BIKS_bbb13cf5',
   },
 ];
 
