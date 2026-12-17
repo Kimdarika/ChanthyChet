@@ -63,9 +63,9 @@ export function SkillsSection() {
     <section
       ref={sectionRef}
       id="skills"
-      className="relative overflow-hidden py-section-sm lg:py-section-lg scroll-mt-20 bg-[#060B18] text-white"
+      className="relative overflow-hidden py-section-sm lg:py-section-lg scroll-mt-20 bg-white text-heading border-b border-border-subtle dark:border-transparent dark:bg-[#060B18] dark:text-white transition-colors duration-state-change"
     >
-      {/* Space Image + 3D WebGL Floating Geometry Background */}
+      {/* Space Image + 3D WebGL Floating Geometry Background (Dark Mode) */}
       <SkillsSpace3DBackground />
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8 flex flex-col gap-gutter-xl">
@@ -76,10 +76,10 @@ export function SkillsSection() {
           }`}
         >
           <div className="flex flex-col gap-2 max-w-xl">
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-white text-balance">
+            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-heading dark:text-white text-balance">
               Skills
             </h2>
-            <p className="font-body text-body-md text-slate-200">
+            <p className="font-body text-body-md text-body-text dark:text-slate-200">
               Core software testing methodology, frontend interfaces, and backend data architecture.
             </p>
           </div>
@@ -88,7 +88,7 @@ export function SkillsSection() {
           <div
             role="tablist"
             aria-label="Filter skills by discipline"
-            className="flex flex-wrap items-center gap-1 p-1.5 rounded-lg bg-[#0C162E]/90 border border-[#243B6B] self-start lg:self-auto"
+            className="flex flex-wrap items-center gap-1 p-1.5 rounded-lg bg-page-bg border border-border-subtle dark:bg-[#0C162E]/90 dark:border-[#243B6B] self-start lg:self-auto transition-colors duration-state-change"
           >
             {FILTER_TABS.map((tab) => {
               const isSelected = activeFilter === tab.id;
@@ -99,10 +99,10 @@ export function SkillsSection() {
                   type="button"
                   aria-selected={isSelected}
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-md font-label text-label-md whitespace-nowrap shrink-0 transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] ${
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-md font-label text-label-md whitespace-nowrap shrink-0 transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-[#60A5FA] ${
                     isSelected
-                      ? 'bg-[#2563EB] text-white shadow-xs'
-                      : 'text-slate-200 hover:text-white hover:bg-[#152444]'
+                      ? 'bg-light-primary dark:bg-[#2563EB] text-white shadow-xs'
+                      : 'text-body-text hover:text-heading hover:bg-white dark:text-slate-200 dark:hover:text-white dark:hover:bg-[#152444]'
                   }`}
                 >
                   {tab.label}
@@ -121,8 +121,8 @@ export function SkillsSection() {
                 key={category.id}
                 className={`group h-full rounded-xl p-6 lg:p-8 border transition-all duration-card-hover ease-card-hover hover:-translate-y-1 hover:shadow-xl ${
                   isPrimaryQA
-                    ? 'bg-[#0B152C]/88 border-[#3B82F6]/50 shadow-lg hover:border-[#60A5FA]/80'
-                    : 'bg-[#0B152C]/84 border-[#243B6B]/90 shadow-lg hover:border-[#3B82F6]/65'
+                    ? 'bg-white border-light-primary/30 shadow-sm hover:border-light-primary/60 dark:bg-[#0B152C]/88 dark:border-[#3B82F6]/50 dark:shadow-lg dark:hover:border-[#60A5FA]/80'
+                    : 'bg-white border-border-subtle shadow-sm hover:border-light-primary/45 dark:bg-[#0B152C]/84 dark:border-[#243B6B]/90 dark:shadow-lg dark:hover:border-[#3B82F6]/65'
                 } ${
                   hasEntered
                     ? `skill-card-enter skill-card-delay-${Math.min(cardIdx, 3)}`
@@ -130,28 +130,28 @@ export function SkillsSection() {
                 }`}
               >
                 {/* Card Header with Editorial Index & Quiet Metadata */}
-                <header className="flex items-start justify-between gap-4 pb-5 border-b border-[#1E3156]">
+                <header className="flex items-start justify-between gap-4 pb-5 border-b border-border-subtle dark:border-[#1E3156]">
                   <div className="flex items-start gap-4">
                     <div
                       className={`w-11 h-11 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-card-hover ease-card-hover group-hover:scale-105 group-hover:-rotate-3 ${
                         isPrimaryQA
-                          ? 'bg-[#2563EB] text-white'
-                          : 'bg-[#172B56] text-[#93C5FD] border border-[#2B467C]'
+                          ? 'bg-light-primary dark:bg-[#2563EB] text-white'
+                          : 'bg-pale-blue text-on-pale-blue border border-light-primary/15 dark:bg-[#172B56] dark:text-[#93C5FD] dark:border-[#2B467C]'
                       }`}
                     >
                       <SkillIcon icon={category.icon} />
                     </div>
 
                     <div className="flex flex-col gap-1">
-                      <div className="flex items-center gap-2.5 text-slate-400 font-label text-label-sm tabular-nums">
+                      <div className="flex items-center gap-2.5 text-body-text dark:text-slate-400 font-label text-label-sm tabular-nums">
                         <span>{category.index}</span>
                         <span aria-hidden="true">·</span>
                         <span>{category.skills.length} capabilities</span>
                       </div>
-                      <h3 className="font-headline text-headline-md text-white">
+                      <h3 className="font-headline text-headline-md text-heading dark:text-white">
                         {category.title}
                       </h3>
-                      <p className="font-body text-body-sm text-slate-300 pt-0.5">
+                      <p className="font-body text-body-sm text-body-text dark:text-slate-300 pt-0.5">
                         {category.summary}
                       </p>
                     </div>
@@ -163,7 +163,7 @@ export function SkillsSection() {
                   {category.skills.map((skill, tagIdx) => (
                     <li
                       key={skill}
-                      className={`group/item flex items-center justify-between gap-3 py-3 border-b border-[#1E3156]/90 transition-transform duration-state-change ease-state-change hover:translate-x-1 ${
+                      className={`group/item flex items-center justify-between gap-3 py-3 border-b border-border-subtle dark:border-[#1E3156]/90 transition-transform duration-state-change ease-state-change hover:translate-x-1 ${
                         hasEntered
                           ? `skill-tag-enter skill-tag-delay-${Math.min(tagIdx, 6)}`
                           : 'opacity-0'
@@ -172,21 +172,21 @@ export function SkillsSection() {
                       <div className="flex items-center gap-2.5 min-w-0">
                         {isPrimaryQA ? (
                           <Check
-                            className="w-4 h-4 text-[#60A5FA] shrink-0"
+                            className="w-4 h-4 text-light-primary dark:text-[#60A5FA] shrink-0"
                             aria-hidden="true"
                           />
                         ) : (
                           <span
                             aria-hidden="true"
-                            className="w-1.5 h-1.5 rounded-xs bg-[#60A5FA]/80 shrink-0 transition-transform duration-state-change group-hover/item:scale-125"
+                            className="w-1.5 h-1.5 rounded-xs bg-light-primary/80 dark:bg-[#60A5FA]/80 shrink-0 transition-transform duration-state-change group-hover/item:scale-125"
                           />
                         )}
-                        <span className="font-label text-label-lg text-slate-100 group-hover/item:text-[#93C5FD] transition-colors duration-state-change truncate">
+                        <span className="font-label text-label-lg text-heading group-hover/item:text-light-primary dark:text-slate-100 dark:group-hover/item:text-[#93C5FD] transition-colors duration-state-change truncate">
                           {skill}
                         </span>
                       </div>
 
-                      <span className="font-label text-label-sm tabular-nums text-slate-500 group-hover/item:text-[#60A5FA] transition-colors duration-state-change shrink-0">
+                      <span className="font-label text-label-sm tabular-nums text-slate-400 group-hover/item:text-light-primary dark:text-slate-500 dark:group-hover/item:text-[#60A5FA] transition-colors duration-state-change shrink-0">
                         {String(tagIdx + 1).padStart(2, '0')}
                       </span>
                     </li>

@@ -273,7 +273,7 @@ export function SkillsSpace3DBackground() {
 
   return (
     <div
-      className="absolute inset-0 pointer-events-none overflow-hidden"
+      className="hidden dark:block absolute inset-0 pointer-events-none overflow-hidden"
       aria-hidden="true"
     >
       {/* Orbital Space Background Image */}
