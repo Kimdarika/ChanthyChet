@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chanthy Chet — Quality Assurance &amp; Web Development</title>
+    <meta
+      name="description"
+      content="Portfolio of Chanthy Chet, a Quality Assurance tester and Year 2 Web Programming student at Passerelles Numériques Cambodia."
+    />
+    <meta property="og:title" content="Chanthy Chet — Quality Assurance &amp; Web Development" />
+    <meta
+      property="og:description"
+      content="Portfolio of Chanthy Chet, a Quality Assurance tester and Year 2 Web Programming student at Passerelles Numériques Cambodia."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-page-bg dark:bg-[#0B1324] text-body-text dark:text-[#CBD5E1] font-body antialiased min-h-screen flex flex-col transition-colors duration-state-change">
+    <div id="root" class="min-h-screen flex flex-col"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
