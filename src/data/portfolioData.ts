@@ -45,8 +45,7 @@ export interface ProjectItem {
   links?: ProjectLink[];
 }
 
-export const CV_URL =
-  'https://chetchanthyy-portfolio.vercel.app/assets/images/CHANTHY_CHET_CV.pdf';
+export const CV_URL = '/assets/aistudio/Chanthy_Chet_CV_6f14cd54.pdf';
 
 export const HERO_PORTRAIT = {
   src: '/src/assets/images/hero_portrait_white_bg_1797412558278.jpg',

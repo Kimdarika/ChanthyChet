@@ -52,6 +52,7 @@ export function HeroSection() {
 
               <a
                 href={CV_URL}
+                download="Chanthy_Chet_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded bg-white/10 text-white border border-white/25 backdrop-blur-xs font-label text-label-lg whitespace-nowrap shrink-0 hover:bg-white/20 hover:border-white/40 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#060B18] transition-all duration-state-change ease-state-change"

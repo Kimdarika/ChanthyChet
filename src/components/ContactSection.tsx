@@ -1,9 +1,136 @@
-import { useState } from 'react';
-import { Check, Copy, ExternalLink, Mail } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  ExternalLink,
+  Mail,
+  Phone,
+} from 'lucide-react';
 import { CONTACT_INFO } from '../data/portfolioData';
 
+const HEADING_TEXT = 'Let’s get in touch';
+
+function ContactWriteHeadline({ active }: { active: boolean }) {
+  const [charCount, setCharCount] = useState<number>(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return HEADING_TEXT.length;
+    }
+    return 0;
+  });
+  const [phase, setPhase] = useState<'typing' | 'holding' | 'erasing'>('typing');
+
+  useEffect(() => {
+    if (!active) return;
+
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setCharCount(HEADING_TEXT.length);
+      setPhase('holding');
+      return;
+    }
+
+    let timeoutId = 0;
+
+    if (phase === 'typing') {
+      if (charCount < HEADING_TEXT.length) {
+        const nextChar = HEADING_TEXT[charCount];
+        const delay = charCount === 0 ? 180 : nextChar === ' ' ? 135 : 75;
+        timeoutId = window.setTimeout(() => {
+          setCharCount((prev) => prev + 1);
+        }, delay);
+      } else {
+        setPhase('holding');
+      }
+    } else if (phase === 'holding') {
+      timeoutId = window.setTimeout(() => {
+        setPhase('erasing');
+      }, 4500);
+    } else if (phase === 'erasing') {
+      if (charCount > 0) {
+        timeoutId = window.setTimeout(() => {
+          setCharCount((prev) => prev - 1);
+        }, 42);
+      } else {
+        timeoutId = window.setTimeout(() => {
+          setPhase('typing');
+        }, 380);
+      }
+    }
+
+    return () => window.clearTimeout(timeoutId);
+  }, [active, charCount, phase]);
+
+  const visibleText = HEADING_TEXT.slice(0, charCount);
+  const progressRatio = charCount / HEADING_TEXT.length;
+
+  return (
+    <div className="flex flex-col gap-2">
+      <h2
+        aria-label={HEADING_TEXT}
+        className="relative font-headline text-headline-lg-mobile md:text-headline-lg text-white text-balance"
+      >
+        <span aria-hidden="true" className="invisible select-none">
+          {HEADING_TEXT}
+        </span>
+        <span aria-hidden="true" className="hero-written-glow absolute inset-0">
+          <span>{visibleText}</span>
+          <span
+            className={`inline-block align-middle ml-1 w-[3px] h-[0.82em] rounded-full bg-gradient-to-b from-[#BAE6FD] via-[#60A5FA] to-[#3B82F6] shadow-[0_0_14px_rgba(96,165,250,0.9)] ${
+              phase === 'holding' ? 'hero-caret-blink' : ''
+            }`}
+          />
+        </span>
+      </h2>
+      <div
+        aria-hidden="true"
+        className={`hero-underline-accent h-[2px] w-32 rounded-full bg-gradient-to-r from-[#60A5FA] via-[#A78BFA] to-transparent transition-opacity duration-300 ${
+          progressRatio > 0.2 ? 'opacity-100' : 'opacity-40'
+        }`}
+      />
+    </div>
+  );
+}
+
 export function ContactSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
+  const [hasEntered, setHasEntered] = useState<boolean>(() => {
+    if (
+      typeof window !== 'undefined' &&
+      (!('IntersectionObserver' in window) ||
+        (window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches))
+    ) {
+      return true;
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || hasEntered || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHasEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasEntered]);
 
   const handleCopy = async (value: string, field: 'email' | 'phone') => {
     try {
@@ -19,25 +146,52 @@ export function ContactSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
-      className="py-section-sm lg:py-section-lg bg-contact-bg dark:bg-[#081020] text-on-contact-bg border-t border-transparent dark:border-[#1E3156] scroll-mt-20 transition-colors duration-state-change"
+      className="relative overflow-hidden py-section-sm lg:py-section-lg bg-[#050A16] text-white border-t border-[#1E3156] scroll-mt-20"
     >
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <img
+        src="/assets/aistudio/image_8623bd9b.png"
+        alt=""
+        aria-hidden="true"
+        referrerPolicy="no-referrer"
+        className="absolute inset-0 w-full h-full object-cover object-right pointer-events-none select-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-[#050A16]/88 via-[#050A16]/62 to-[#050A16]/45 pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#050A16]/80 pointer-events-none"
+      />
+
+      <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-7 flex flex-col gap-gutter-md">
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-contact-bg">
-              Let’s get in touch
-            </h2>
-            <p className="font-body text-body-lg text-contact-muted max-w-prose text-pretty">
+            <ContactWriteHeadline active={hasEntered} />
+
+            <p
+              className={`font-body text-body-lg text-slate-200 max-w-prose text-pretty ${
+                hasEntered ? 'hero-reveal hero-delay-2' : 'opacity-0'
+              }`}
+            >
               I’m open to junior and internship opportunities in quality assurance and web development. If you’d like to discuss a role or one of my projects, I’d be happy to hear from you.
             </p>
 
-            <div className="flex flex-wrap items-center gap-gutter-md pt-2">
+            <div
+              className={`flex flex-wrap items-center gap-gutter-md pt-2 ${
+                hasEntered ? 'hero-reveal hero-delay-3' : 'opacity-0'
+              }`}
+            >
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded bg-light-primary dark:bg-[#3B82F6] text-light-on-primary font-label text-label-lg whitespace-nowrap shrink-0 hover:bg-light-primary-hover dark:hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-contact-bg focus-visible:ring-offset-2 focus-visible:ring-offset-contact-bg transition-colors duration-state-change"
+                className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-lg bg-[#2563EB] text-white font-label text-label-lg whitespace-nowrap shrink-0 hover:bg-[#1D4ED8] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050A16] transition-all duration-state-change"
               >
-                <Mail className="w-5 h-5" aria-hidden="true" />
+                <Mail
+                  className="w-5 h-5 transition-transform duration-state-change group-hover:scale-110"
+                  aria-hidden="true"
+                />
                 <span>Email Me</span>
               </a>
 
@@ -45,84 +199,135 @@ export function ContactSection() {
                 href={CONTACT_INFO.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded bg-light-surface dark:bg-[#152444] text-heading dark:text-[#F8FAFC] border border-transparent dark:border-[#243B6B] font-label text-label-lg whitespace-nowrap shrink-0 hover:bg-pale-blue dark:hover:bg-[#1B315E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-contact-bg focus-visible:ring-offset-2 focus-visible:ring-offset-contact-bg transition-colors duration-state-change"
+                className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-lg bg-white/10 text-white border border-white/25 font-label text-label-lg whitespace-nowrap shrink-0 hover:bg-white/20 hover:border-white/40 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050A16] transition-all duration-state-change"
               >
                 <span>LinkedIn</span>
-                <ExternalLink className="w-5 h-5" aria-hidden="true" />
+                <ExternalLink
+                  className="w-5 h-5 transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </a>
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col gap-gutter-md pt-2 lg:pt-0">
-            <div className="flex flex-col gap-1">
-              <span className="font-label text-label-sm text-contact-muted uppercase tracking-wider">
-                Email
-              </span>
-              <div className="flex items-center gap-2">
-                <a
-                  href={`mailto:${CONTACT_INFO.email}`}
-                  className="inline-flex items-center min-h-[44px] font-body text-body-lg text-on-contact-bg hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-contact-bg rounded-sm"
-                >
-                  {CONTACT_INFO.email}
-                </a>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(CONTACT_INFO.email, 'email')}
-                  aria-label="Copy email address"
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-2.5 py-1 rounded text-contact-muted hover:text-on-contact-bg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-contact-bg transition-colors duration-state-change"
-                >
-                  {copiedField === 'email' ? (
-                    <>
-                      <Check className="w-4 h-4" aria-hidden="true" />
-                      <span className="font-label text-label-sm">Copied</span>
-                    </>
-                  ) : (
-                    <Copy className="w-4 h-4" aria-hidden="true" />
-                  )}
-                </button>
+          <div
+            className={`lg:col-span-5 bg-[#0B152C]/84 border border-[#243B6B] rounded-xl p-6 flex flex-col gap-2 shadow-lg transition-all duration-card-hover ease-card-hover hover:border-[#3B82F6]/60 ${
+              hasEntered ? 'skill-card-enter skill-card-delay-1' : 'opacity-0'
+            }`}
+          >
+            {/* Row 1: Email */}
+            <div
+              className={`group/row flex items-center justify-between gap-3 py-3 px-2 -mx-2 rounded-lg transition-all duration-state-change ease-state-change hover:bg-[#132245]/75 hover:translate-x-1 ${
+                hasEntered ? 'skill-tag-enter skill-tag-delay-0' : 'opacity-0'
+              }`}
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-10 h-10 rounded-lg bg-[#152444] border border-[#2B467C] text-[#60A5FA] flex items-center justify-center shrink-0 transition-transform duration-card-hover ease-card-hover group-hover/row:scale-110 group-hover/row:-rotate-3 group-hover/row:border-[#60A5FA]">
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <span className="font-label text-label-sm text-slate-400">
+                    Email
+                  </span>
+                  <a
+                    href={`mailto:${CONTACT_INFO.email}`}
+                    className="font-body text-body-md sm:text-body-lg text-white group-hover/row:text-[#93C5FD] transition-colors duration-state-change truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] rounded-sm"
+                  >
+                    {CONTACT_INFO.email}
+                  </a>
+                </div>
               </div>
+
+              <button
+                type="button"
+                onClick={() => handleCopy(CONTACT_INFO.email, 'email')}
+                aria-label="Copy email address"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-2.5 py-1 rounded-md text-slate-300 hover:text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] transition-colors duration-state-change shrink-0"
+              >
+                {copiedField === 'email' ? (
+                  <>
+                    <Check className="w-4 h-4 text-[#60A5FA]" aria-hidden="true" />
+                    <span className="font-label text-label-sm">Copied</span>
+                  </>
+                ) : (
+                  <Copy className="w-4 h-4" aria-hidden="true" />
+                )}
+              </button>
             </div>
 
-            <div className="flex flex-col gap-1">
-              <span className="font-label text-label-sm text-contact-muted uppercase tracking-wider">
-                Phone
-              </span>
-              <div className="flex items-center gap-2">
-                <a
-                  href={CONTACT_INFO.phoneHref}
-                  className="inline-flex items-center min-h-[44px] font-body text-body-lg text-on-contact-bg hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-contact-bg rounded-sm"
-                >
-                  {CONTACT_INFO.phoneDisplay}
-                </a>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(CONTACT_INFO.phoneDisplay, 'phone')}
-                  aria-label="Copy phone number"
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-2.5 py-1 rounded text-contact-muted hover:text-on-contact-bg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-contact-bg transition-colors duration-state-change"
-                >
-                  {copiedField === 'phone' ? (
-                    <>
-                      <Check className="w-4 h-4" aria-hidden="true" />
-                      <span className="font-label text-label-sm">Copied</span>
-                    </>
-                  ) : (
-                    <Copy className="w-4 h-4" aria-hidden="true" />
-                  )}
-                </button>
+            {/* Row 2: Phone */}
+            <div
+              className={`group/row flex items-center justify-between gap-3 py-3 px-2 -mx-2 rounded-lg border-t border-[#1E3156] transition-all duration-state-change ease-state-change hover:bg-[#132245]/75 hover:translate-x-1 ${
+                hasEntered ? 'skill-tag-enter skill-tag-delay-1' : 'opacity-0'
+              }`}
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-10 h-10 rounded-lg bg-[#152444] border border-[#2B467C] text-[#60A5FA] flex items-center justify-center shrink-0 transition-transform duration-card-hover ease-card-hover group-hover/row:scale-110 group-hover/row:-rotate-3 group-hover/row:border-[#60A5FA]">
+                  <Phone className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <span className="font-label text-label-sm text-slate-400">
+                    Phone
+                  </span>
+                  <a
+                    href={CONTACT_INFO.phoneHref}
+                    className="font-body text-body-md sm:text-body-lg text-white group-hover/row:text-[#93C5FD] transition-colors duration-state-change tabular-nums truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] rounded-sm"
+                  >
+                    {CONTACT_INFO.phoneDisplay}
+                  </a>
+                </div>
               </div>
+
+              <button
+                type="button"
+                onClick={() => handleCopy(CONTACT_INFO.phoneDisplay, 'phone')}
+                aria-label="Copy phone number"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-2.5 py-1 rounded-md text-slate-300 hover:text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] transition-colors duration-state-change shrink-0"
+              >
+                {copiedField === 'phone' ? (
+                  <>
+                    <Check className="w-4 h-4 text-[#60A5FA]" aria-hidden="true" />
+                    <span className="font-label text-label-sm">Copied</span>
+                  </>
+                ) : (
+                  <Copy className="w-4 h-4" aria-hidden="true" />
+                )}
+              </button>
             </div>
 
-            <div className="flex flex-col gap-1">
-              <span className="font-label text-label-sm text-contact-muted uppercase tracking-wider">
-                LinkedIn
-              </span>
+            {/* Row 3: LinkedIn */}
+            <div
+              className={`group/row flex items-center justify-between gap-3 py-3 px-2 -mx-2 rounded-lg border-t border-[#1E3156] transition-all duration-state-change ease-state-change hover:bg-[#132245]/75 hover:translate-x-1 ${
+                hasEntered ? 'skill-tag-enter skill-tag-delay-2' : 'opacity-0'
+              }`}
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-10 h-10 rounded-lg bg-[#152444] border border-[#2B467C] text-[#60A5FA] flex items-center justify-center shrink-0 transition-transform duration-card-hover ease-card-hover group-hover/row:scale-110 group-hover/row:-rotate-3 group-hover/row:border-[#60A5FA]">
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <span className="font-label text-label-sm text-slate-400">
+                    LinkedIn
+                  </span>
+                  <a
+                    href={CONTACT_INFO.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-body text-body-md text-white group-hover/row:text-[#93C5FD] transition-colors duration-state-change truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] rounded-sm"
+                  >
+                    {CONTACT_INFO.linkedinDisplay}
+                  </a>
+                </div>
+              </div>
+
               <a
                 href={CONTACT_INFO.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center min-h-[44px] font-body text-body-md text-on-contact-bg hover:underline break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-contact-bg rounded-sm"
+                aria-label="Open LinkedIn profile"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-md text-slate-300 hover:text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] transition-all duration-state-change group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5 shrink-0"
               >
-                {CONTACT_INFO.linkedinDisplay}
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
           </div>

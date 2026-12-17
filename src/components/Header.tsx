@@ -135,6 +135,7 @@ export function Header({ activeSection, theme, onToggleTheme }: HeaderProps) {
             <div className="pt-3 mt-2 border-t border-border-subtle dark:border-[#1E3156]">
               <a
                 href={CV_URL}
+                download="Chanthy_Chet_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
