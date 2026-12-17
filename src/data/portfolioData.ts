@@ -16,6 +16,14 @@ export interface EducationItem {
   detail: string;
 }
 
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  company: string;
+  period: string;
+  highlights: string[];
+}
+
 export interface SkillCategory {
   id: string;
   index: string;
@@ -215,16 +223,30 @@ export const COMPACT_PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const EXPERIENCE_ITEM = {
-  role: 'QA Tester Intern',
-  company: 'SoftCreative · Phnom Penh, Cambodia',
-  period: 'September 2026 – December 2026',
-  highlights: [
-    'Tested core workflows in delivery, school management, point-of-sale, and loan applications.',
-    'Executed manual test cases to verify that features behaved as expected.',
-    'Documented bugs and reported them to developers through Telegram.',
-  ],
-};
+export const EXPERIENCE_ITEMS: ExperienceItem[] = [
+  {
+    id: 'softcreative-full-time',
+    role: 'QA Tester',
+    company: 'SoftCreative · Phnom Penh, Cambodia',
+    period: 'December 2026 – Present · Full-Time',
+    highlights: [
+      'Perform full-time manual UI and functional testing across school management, delivery, point-of-sale, and loan systems.',
+      'Review system functionality and execute regression test cases prior to production releases.',
+      'Verify bug fixes, document test results, and collaborate closely with developers to maintain software quality.',
+    ],
+  },
+  {
+    id: 'softcreative-intern',
+    role: 'QA Tester Intern',
+    company: 'SoftCreative · Phnom Penh, Cambodia',
+    period: 'September 2026 – December 2026',
+    highlights: [
+      'Tested core workflows in delivery, school management, point-of-sale, and loan applications.',
+      'Executed manual test cases to verify that features behaved as expected.',
+      'Documented bugs and reported them to developers through Telegram.',
+    ],
+  },
+];
 
 export const CONTACT_INFO = {
   email: 'cthy4313@gmail.com',
